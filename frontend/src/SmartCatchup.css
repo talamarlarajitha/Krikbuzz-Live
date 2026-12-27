@@ -1,0 +1,180 @@
+.catchup-page {
+    padding: 30px;
+    color: #182235;
+}
+
+.catchup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.catchup-eyebrow {
+    color: #07845e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.catchup-header h1 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.catchup-header p {
+    color: #7b8798;
+}
+
+.catchup-refresh {
+    background: #087c59;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.catchup-selector {
+    margin-bottom: 22px;
+}
+
+.catchup-selector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.catchup-selector select {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    background: white;
+}
+
+.catchup-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.catchup-stat {
+    background: white;
+    padding: 20px;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+}
+
+.catchup-stat span,
+.catchup-ball span {
+    display: block;
+    color: #8792a3;
+    font-size: 12px;
+}
+
+.catchup-stat strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 8px;
+}
+
+.catchup-section {
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.catchup-section h2 {
+    font-size: 19px;
+    margin: 0 0 18px;
+}
+
+.catchup-highlight {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px;
+    margin-bottom: 9px;
+    background: #f5f8fc;
+    border-radius: 8px;
+}
+
+.catchup-highlight strong {
+    color: #087c59;
+}
+
+.catchup-highlight span {
+    color: #7b8798;
+    font-size: 12px;
+}
+
+.catchup-ball {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.catchup-ball > strong {
+    text-align: center;
+}
+
+.wicket-text {
+    color: #dc2626;
+}
+
+.catchup-ball > span {
+    text-align: right;
+}
+
+.ball-commentary {
+    grid-column: 1 / -1;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.catchup-message {
+    color: #8792a3;
+    padding: 15px 0;
+}
+
+.catchup-error {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 650px) {
+    .catchup-page {
+        padding: 16px;
+    }
+
+    .catchup-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .catchup-header h1 {
+        font-size: 23px;
+    }
+
+    .catchup-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .catchup-highlight {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,129 @@
+/* Signup page styling */
+
+.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #101d32, #17634f);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+}
+
+.auth-brand {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.auth-brand span {
+    color: #34d399;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 15px 45px #00000035;
+}
+
+.auth-icon {
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.auth-card h1 {
+    color: #182235;
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: #8792a3;
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-card label {
+    color: #344054;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.auth-card input {
+    padding: 13px;
+    border: 1px solid #dce2ea;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.auth-card input:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px #10b98120;
+}
+
+.auth-submit {
+    background: #10b981;
+    color: #103b31;
+    border: none;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+.auth-submit:hover {
+    background: #059669;
+    color: white;
+}
+
+.auth-error {
+    color: #dc2626;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.auth-switch {
+    text-align: center;
+    color: #8792a3;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+.auth-switch button {
+    background: none;
+    border: none;
+    color: #059669;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.auth-footer {
+    color: #cbd5e1;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px;
+    }
+}

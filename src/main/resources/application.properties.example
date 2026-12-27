@@ -1,0 +1,23 @@
+# Copy this file to src/main/resources/application.properties and fill in local values
+# (or set the matching environment variables before starting the backend).
+
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/Krikbuzz_live}
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.password=${DB_PASSWORD:}
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+# Base64-encoded HMAC secret (at least 256 bits)
+jwt.secret=${JWT_SECRET:}
+
+# Expose validation and ResponseStatusException messages to the frontend
+server.error.include-message=always
+
+# CricketData API Configuration
+cricketdata.api-key=${CRICKETDATA_API_KEY:}
+cricketdata.base-url=https://api.cricapi.com
+
+# Gemini AI Configuration (used for chat moderation and grounded Ask Match)
+gemini.api-key=${GEMINI_API_KEY:}
+gemini.model=${GEMINI_MODEL:gemini-3.5-flash-lite}

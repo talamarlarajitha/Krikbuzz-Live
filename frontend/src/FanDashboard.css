@@ -1,0 +1,226 @@
+.fan-dashboard {
+    padding: 28px;
+    color: #f4f6fb;
+    min-height: 100vh;
+    background: #0b1020;
+    border-radius: 14px;
+}
+
+.fan-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.fan-dashboard-header h1 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.fan-dashboard-header p {
+    color: #aab3c5;
+}
+
+.fan-eyebrow {
+    color: #60a5fa !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.fan-dashboard button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.fan-dashboard button:hover {
+    background: #1d4ed8;
+}
+
+.fan-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.fan-stat-card {
+    background: #151e32;
+    border: 1px solid #26344d;
+    padding: 24px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fan-stat-card span,
+.fan-performance-grid span {
+    color: #aab3c5;
+    font-size: 14px;
+}
+
+.fan-stat-card strong {
+    font-size: 30px;
+    color: #60a5fa;
+}
+
+.fan-section {
+    background: #151e32;
+    border: 1px solid #26344d;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.fan-section h2 {
+    font-size: 20px;
+    margin: 0 0 22px;
+}
+
+.fan-performance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.fan-performance-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fan-performance-grid strong {
+    font-size: 25px;
+    color: #34d399;
+}
+
+.fan-progress {
+    height: 10px;
+    background: #29364c;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.fan-progress-fill {
+    height: 100%;
+    background: #3b82f6;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.fan-section small,
+.fan-empty {
+    color: #aab3c5;
+}
+
+.fan-badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.fan-badge {
+    background: #26344d;
+    border: 1px solid #405575;
+    padding: 13px 17px;
+    border-radius: 10px;
+    color: #fbbf24;
+    font-weight: 600;
+}
+
+.fan-error {
+    color: #f87171 !important;
+}
+
+@media (max-width: 900px) {
+    .fan-stat-grid,
+    .fan-performance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .fan-dashboard {
+        padding: 16px;
+    }
+
+    .fan-dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fan-dashboard-header h1 {
+        font-size: 24px;
+    }
+
+    .fan-stat-grid,
+    .fan-performance-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .fan-stat-card,
+    .fan-section {
+        padding: 16px;
+    }
+
+    .fan-stat-card strong {
+        font-size: 24px;
+    }
+}
+
+.fan-history-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.fan-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.fan-history-table th,
+.fan-history-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #29364c;
+    font-size: 13px;
+}
+
+.fan-history-table th {
+    color: #93a4bd;
+    font-weight: 600;
+}
+
+.fan-history-table td {
+    color: #f4f6fb;
+}
+
+.fan-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.fan-status.settled {
+    color: #34d399;
+    background: #123b32;
+}
+
+.fan-status.pending {
+    color: #fbbf24;
+    background: #493817;
+}
