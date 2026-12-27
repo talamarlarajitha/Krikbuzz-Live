@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { API_URL } from "./config";
 
 function AdminDashboard() {
     const [matchId, setMatchId] = useState("");
@@ -14,8 +15,8 @@ function AdminDashboard() {
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
 
-    const API = "http://localhost:8080/api/admin/simulator";
-    const MATCH_API = "http://localhost:8080/api/matches";
+    const API = `${API_URL}/api/admin/simulator`;
+    const MATCH_API = `${API_URL}/api/matches`;
 
     const getHeaders = () => ({
         Authorization: `Bearer ${localStorage.getItem("token")}`

@@ -1,0 +1,11 @@
+frontend
+node_modules
+target
+.git
+.idea
+*.log
+.env
+.env.*
+src/main/resources/application.properties
+src/main/resources/application-local.properties
+src/main/resources/application-secret.properties

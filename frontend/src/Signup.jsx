@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { API_URL } from "./config";
 import "./Signup.css";
 
 function Signup({ onSignup, onLogin }) {
@@ -23,7 +24,7 @@ function Signup({ onSignup, onLogin }) {
         }
 
         try {
-            const response = await fetch("http://localhost:8080/api/auth/signup", {
+            const response = await fetch(`${API_URL}/api/auth/signup`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

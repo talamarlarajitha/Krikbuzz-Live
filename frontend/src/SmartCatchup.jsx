@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { API_URL } from "./config";
 import "./SmartCatchup.css";
 
 function SmartCatchup() {
@@ -13,7 +14,7 @@ function SmartCatchup() {
 
     const loadMatches = useCallback(async () => {
         try {
-            const response = await fetch("http://localhost:8080/api/matches", {
+            const response = await fetch(`${API_URL}/api/matches`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
 
@@ -40,7 +41,7 @@ function SmartCatchup() {
 
         try {
             const response = await fetch(
-                `http://localhost:8080/api/matches/${matchId}/balls`,
+                `${API_URL}/api/matches/${matchId}/balls`,
                 {
                     headers: { Authorization: `Bearer ${token}` }
                 }

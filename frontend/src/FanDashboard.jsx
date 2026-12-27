@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { API_URL } from "./config";
 import "./FanDashboard.css";
 
 function FanDashboard() {
@@ -14,7 +15,7 @@ function FanDashboard() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:8080/api/fan/dashboard",
+                `${API_URL}/api/fan/dashboard`,
                 {
                     method: "GET",
                     headers: {

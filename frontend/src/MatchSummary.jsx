@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
+import { API_URL } from "./config";
 import "./MatchSummary.css";
 
-const API = "http://localhost:8080/api/matches";
+const API = `${API_URL}/api/matches`;
 
 function MatchSummary() {
     const [matches, setMatches] = useState([]);

@@ -1,9 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Client } from "@stomp/stompjs";
+import { API_URL, WS_URL } from "./config";
 import "./FanCommunity.css";
-
-const API_URL = "http://localhost:8080";
-const WS_URL = "ws://localhost:8080/ws";
 
 function FanCommunity() {
     const [messages, setMessages] = useState([]);

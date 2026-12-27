@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { API_URL } from "./config";
 import "./MatchAnalytics.css";
 
 function MatchAnalytics() {
@@ -13,7 +14,7 @@ function MatchAnalytics() {
         async function loadMatches() {
             try {
                 const token = localStorage.getItem("token");
-                const response = await fetch("http://localhost:8080/api/matches", {
+                const response = await fetch(`${API_URL}/api/matches`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
 
@@ -45,7 +46,7 @@ function MatchAnalytics() {
             try {
                 const token = localStorage.getItem("token");
                 const response = await fetch(
-                    `http://localhost:8080/api/matches/${matchId}/balls?since=0`,
+                    `${API_URL}/api/matches/${matchId}/balls?since=0`,
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
 

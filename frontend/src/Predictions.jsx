@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Client } from "@stomp/stompjs";
+import { API_URL, WS_URL } from "./config";
 import "./Predictions.css";
 
-const API = "http://localhost:8080/api";
-const WS_URL = "ws://localhost:8080/ws";
+const API = `${API_URL}/api`;
 const MAX_OVERS = 20;
 const MAX_LEGAL_BALLS = MAX_OVERS * 6;
 const MAX_WICKETS = 10;

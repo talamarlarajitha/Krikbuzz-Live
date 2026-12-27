@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { API_URL } from "./config";
 
 function AskMatch() {
     const [matches, setMatches] = useState([]);
@@ -14,7 +15,7 @@ function AskMatch() {
         async function loadMatches() {
             try {
                 const response = await fetch(
-                    "http://localhost:8080/api/matches",
+                    `${API_URL}/api/matches`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
@@ -52,7 +53,7 @@ function AskMatch() {
 
         try {
             const response = await fetch(
-                `http://localhost:8080/api/matches/${matchId}/ask`,
+                `${API_URL}/api/matches/${matchId}/ask`,
                 {
                     method: "POST",
                     headers: {
