@@ -20,7 +20,7 @@ function Login({ onLogin, onSignup }) {
                 body: JSON.stringify({ email, password })
             });
 
-            const data = await response.json();
+            const data = await response.json().catch(() => ({}));
 
             if (!response.ok) {
                 setError(data.message || "Invalid email or password");
