@@ -32,7 +32,7 @@ function Signup({ onSignup, onLogin }) {
                 body: JSON.stringify({ name, email, password })
             });
 
-            const data = await response.json();
+            const data = await response.json().catch(() => ({}));
 
             if (!response.ok) {
                 setError(data.message || "Registration failed. Please try again.");
