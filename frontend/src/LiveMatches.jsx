@@ -229,7 +229,6 @@ function LiveMatches() {
     // Initial loading.
     useEffect(() => {
         void fetchMatches();
-        void fetchRealMatches();
     }, []);
 
     // Identify live demo matches.
@@ -609,7 +608,6 @@ function LiveMatches() {
     // Refresh both match lists.
     const refreshAllMatches = () => {
         void fetchMatches();
-        void fetchRealMatches();
     };
 
     return (
@@ -625,7 +623,7 @@ function LiveMatches() {
                     <h1>Live Match Centre</h1>
 
                     <p>
-                        Follow real cricket matches, scores and demo updates.
+                        Follow live demo match scores and updates.
                     </p>
 
                     <span className="connection-status">
@@ -640,190 +638,6 @@ function LiveMatches() {
                     ↻ Refresh
                 </button>
             </div>
-
-            {/* REAL CRICKET MATCHES */}
-            <section className="real-matches-section">
-                <div className="live-heading">
-                    <div>
-                        <p className="live-eyebrow">
-                            CRICKETDATA API
-                        </p>
-
-                        <h2>🌍 Real Cricket Matches</h2>
-
-                        <p>
-                            International cricket and supported leagues.
-                        </p>
-                    </div>
-
-                    <button
-                        className="refresh-button"
-                        onClick={() => void fetchRealMatches()}
-                        disabled={realLoading}
-                    >
-                        {realLoading
-                            ? "Loading..."
-                            : "↻ Refresh Real Matches"}
-                    </button>
-                </div>
-
-                {realLoading && (
-                    <p className="live-message">
-                        Loading real cricket matches...
-                    </p>
-                )}
-
-                {realError && (
-                    <div className="live-error">
-                        {realError}
-                    </div>
-                )}
-
-                {!realLoading &&
-                    !realError &&
-                    realMatches.length === 0 && (
-                        <div className="empty-matches">
-                            <span>🏏</span>
-                            <h3>No real matches available</h3>
-                            <p>
-                                No match records were returned by the API.
-                            </p>
-                        </div>
-                    )}
-
-                {/* REAL MATCH DETAILS */}
-                {!realLoading &&
-                    !realError &&
-                    selectedRealMatch && (
-                        <div className="selected-match-details">
-                            <button
-                                className="refresh-button"
-                                onClick={closeRealMatch}
-                            >
-                                ← Back to Real Matches
-                            </button>
-
-                            <div className="live-match-card">
-                                <div className="live-card-header">
-                                    <span>REAL CRICKET MATCH</span>
-
-                                    <span className="match-other-status">
-                                        {selectedRealMatch.status ||
-                                            "Status unavailable"}
-                                    </span>
-                                </div>
-
-                                <h2>
-                                    {selectedRealMatch.name ||
-                                        "Cricket Match"}
-                                </h2>
-
-                                <p>
-                                    <strong>Match Type:</strong>{" "}
-                                    {selectedRealMatch.matchType ||
-                                        "Unavailable"}
-                                </p>
-
-                                <p>
-                                    <strong>Venue:</strong>{" "}
-                                    {selectedRealMatch.venue ||
-                                        "Not announced"}
-                                </p>
-
-                                {Array.isArray(selectedRealMatch.score) &&
-                                    selectedRealMatch.score.length > 0 && (
-                                        <div className="ball-feed">
-                                            <h3>Available Innings Scores</h3>
-
-                                            {selectedRealMatch.score.map(
-                                                (item, index) => (
-                                                    <p key={index}>
-                                                        <strong>
-                                                            {item.inning ||
-                                                                `Innings ${index + 1}`}:
-                                                        </strong>{" "}
-                                                        {item.r ?? 0}/
-                                                        {item.w ?? 0}
-                                                        {" "}({item.o ?? 0} overs)
-                                                    </p>
-                                                )
-                                            )}
-                                        </div>
-                                    )}
-
-                                <div className="live-card-footer">
-                                    <span>
-                                        Match ID:{" "}
-                                        {selectedRealMatch.id || "Unavailable"}
-                                    </span>
-
-                                    <span>Real Cricket Data</span>
-                                </div>
-
-                                <p className="live-message">
-                                    Match information is provided by the
-                                    CricketData API.
-                                </p>
-                            </div>
-                        </div>
-                    )}
-
-                {/* REAL MATCH LIST */}
-                {!realLoading &&
-                    !realError &&
-                    !selectedRealMatch &&
-                    realMatches.length > 0 && (
-                        <div className="live-match-grid">
-                            {realMatches.map((match, index) => (
-                                <div
-                                    className="live-match-card clickable-match-card"
-                                    key={match.id || match.name || index}
-                                    role="button"
-                                    tabIndex={0}
-                                    onClick={() => openRealMatch(match)}
-                                    onKeyDown={(event) => {
-                                        if (
-                                            event.key === "Enter" ||
-                                            event.key === " "
-                                        ) {
-                                            event.preventDefault();
-                                            openRealMatch(match);
-                                        }
-                                    }}
-                                    title="Click to view match details"
-                                >
-                                    <div className="live-card-header">
-                                        <span>REAL CRICKET MATCH</span>
-
-                                        <span className="match-other-status">
-                                            {match.status ||
-                                                "Status unavailable"}
-                                        </span>
-                                    </div>
-
-                                    <h3>
-                                        {match.name || "Cricket Match"}
-                                    </h3>
-
-                                    <p>
-                                        <strong>Match Type:</strong>{" "}
-                                        {match.matchType || "Unavailable"}
-                                    </p>
-
-                                    <p>
-                                        <strong>Venue:</strong>{" "}
-                                        {match.venue || "Not announced"}
-                                    </p>
-
-                                    <div className="live-card-footer">
-                                        <span>CricketData</span>
-                                        <span>View Details →</span>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-            </section>
 
             {/* DEMO MATCHES */}
             <section className="demo-matches-section">
