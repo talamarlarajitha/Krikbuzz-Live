@@ -13,6 +13,8 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/matches")
 public class MatchController {
 
+    private static final int RECENT_COMPLETED_LIMIT = 10;
+
     private final MatchService matchService;
     private final BallService ballService;
     private final GeminiCricketService geminiCricketService;
@@ -55,10 +57,24 @@ public class MatchController {
     @GetMapping
     public ResponseEntity<List<MatchResponse>> getAllMatches() {
 
-        List<MatchResponse> matches = matchService.getAllMatches()
-                .stream()
-                .map(this::toResponse)
+        List<Match> all = matchService.getAllMatches();
+
+        // Live and upcoming matches first
+        List<Match> current = all.stream()
+                .filter(m -> !"COMPLETED".equalsIgnoreCase(m.getStatus()))
                 .toList();
+
+        // Only the 10 most recent completed matches, so the list stays short
+        // (the always-live keeper creates a new match after each one ends)
+        List<Match> recentCompleted = all.stream()
+                .filter(m -> "COMPLETED".equalsIgnoreCase(m.getStatus()))
+                .sorted(Comparator.comparing(Match::getId).reversed())
+                .limit(RECENT_COMPLETED_LIMIT)
+                .toList();
+
+        List<MatchResponse> matches = new ArrayList<>();
+        current.forEach(m -> matches.add(toResponse(m)));
+        recentCompleted.forEach(m -> matches.add(toResponse(m)));
 
         return ResponseEntity.ok(matches);
     }
