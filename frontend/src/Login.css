@@ -125,3 +125,16 @@
         padding: 25px;
     }
 }
+
+/* Cricket stadium wallpaper */
+.auth-page {
+    background:
+        linear-gradient(135deg, rgba(10, 22, 40, 0.88), rgba(23, 99, 79, 0.7)),
+        url("/cricket-login.jpg") center / cover no-repeat;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+}

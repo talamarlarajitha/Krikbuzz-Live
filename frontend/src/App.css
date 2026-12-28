@@ -348,3 +348,239 @@ body {
     width: 100%;
   }
 }
+/* ===== Cricket theme upgrade ===== */
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background:
+    linear-gradient(rgba(245, 247, 251, 0.94), rgba(245, 247, 251, 0.97)),
+    url("/cricket-stadium.jpg") center / cover fixed no-repeat;
+}
+
+.sidebar {
+  background:
+    linear-gradient(180deg, rgba(10, 22, 40, 0.96), rgba(10, 22, 40, 0.9)),
+    url("/cricket-hero.jpg") center / cover no-repeat;
+}
+
+.nav-item {
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.nav-item:hover {
+  transform: translateX(4px);
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, #1f8f6a, #17634f);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(23, 99, 79, 0.35);
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 16px 22px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(16, 29, 50, 0.08);
+  gap: 14px;
+}
+
+.topbar-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar-banner {
+  background:
+    linear-gradient(90deg, rgba(8, 20, 35, 0.9), rgba(8, 20, 35, 0.55)),
+    url("/cricket-banner.jpg") center / cover no-repeat;
+  color: #ffffff;
+  padding: 26px 24px;
+}
+
+.topbar-banner .breadcrumb {
+  color: #6ee7b7;
+}
+
+.topbar-banner .profile small {
+  color: #c9d6e3;
+}
+
+.welcome-section {
+  background:
+    linear-gradient(90deg, rgba(8, 20, 35, 0.92) 0%, rgba(8, 20, 35, 0.55) 60%, rgba(8, 20, 35, 0.2) 100%),
+    url("/cricket-hero.jpg") center / cover no-repeat;
+  padding: 60px 50px;
+  min-height: 380px;
+  box-shadow: 0 20px 40px rgba(16, 29, 50, 0.25);
+}
+
+.primary-button {
+  border-radius: 30px;
+  padding: 14px 24px;
+  box-shadow: 0 8px 20px rgba(52, 211, 153, 0.35);
+  transition: transform 0.2s;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.home-card {
+  border: none;
+  min-height: 220px;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: left;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-shadow: 0 12px 28px rgba(16, 29, 50, 0.2);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.home-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(16, 29, 50, 0.3);
+}
+
+.home-card-tag {
+  align-self: flex-start;
+  background: rgba(52, 211, 153, 0.9);
+  color: #0b2e25;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.home-card h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.home-card p {
+  font-size: 12px;
+  color: #d7e3ee;
+  line-height: 1.5;
+}
+
+/* Mobile menu: hidden on desktop */
+.menu-toggle,
+.sidebar-close,
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  /* Sidebar becomes a drawer that slides in from the left */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 260px;
+    min-width: 0;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 24px 16px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .sidebar nav {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+
+  .menu-heading,
+  .sidebar-bottom {
+    display: block;
+  }
+
+  .brand {
+    margin-bottom: 30px;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+
+  .sidebar-close {
+    display: block;
+    position: absolute;
+    top: 16px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: #17634f;
+    color: #ffffff;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .topbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .profile {
+    width: 100%;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 16px 12px;
+  }
+
+  .welcome-section {
+    padding: 30px 22px;
+    min-height: 320px;
+  }
+
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .home-card {
+    min-height: 180px;
+  }
+}

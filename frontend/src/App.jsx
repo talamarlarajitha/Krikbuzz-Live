@@ -23,6 +23,12 @@ function App() {
     });
 
     const [page, setPage] = useState("Home");
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    const goTo = (name) => {
+        setPage(name);
+        setMenuOpen(false);
+    };
 
     const isAdmin =
         String(user?.role || "").toUpperCase() === "ADMIN";
@@ -80,7 +86,22 @@ function App() {
 
     return (
         <div className="app-container">
-            <aside className="sidebar">
+            {menuOpen && (
+                <div
+                    className="sidebar-overlay"
+                    onClick={() => setMenuOpen(false)}
+                />
+            )}
+
+            <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
+                <button
+                    className="sidebar-close"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label="Close menu"
+                >
+                    ✕
+                </button>
+
                 <div className="brand">
                     🏏 Krikbuzz <b>Live</b>
                 </div>
@@ -94,7 +115,7 @@ function App() {
                             className={`nav-item ${
                                 page === name ? "active" : ""
                             }`}
-                            onClick={() => setPage(name)}
+                            onClick={() => goTo(name)}
                         >
                             {label}
                         </button>
@@ -115,8 +136,18 @@ function App() {
             </aside>
 
             <main className="main-content">
-                <header className="topbar">
-                    <div>
+                <header
+                    className={`topbar ${page !== "Home" ? "topbar-banner" : ""}`}
+                >
+                    <button
+                        className="menu-toggle"
+                        onClick={() => setMenuOpen(true)}
+                        aria-label="Open menu"
+                    >
+                        ☰
+                    </button>
+
+                    <div className="topbar-title">
                         <p className="breadcrumb">
                             CRICKET / {page.toUpperCase()}
                         </p>
@@ -164,11 +195,32 @@ function App() {
 
                             <button
                                 className="primary-button"
-                                onClick={() => setPage("Live Matches")}
+                                onClick={() => goTo("Live Matches")}
                             >
                                 Explore Live Matches →
                             </button>
                         </div>
+                    </section>
+                )}
+
+                {page === "Home" && (
+                    <section className="home-cards">
+                        {[
+                            ["Live Matches", "/cricket-stadium.jpg", "🔴 LIVE", "Ball-by-ball scores", "Follow every ball as it happens."],
+                            ["Predictions", "/cricket-batting.jpg", "🎯 PLAY", "Predict the next ball", "Guess runs and wickets, climb the leaderboard."],
+                            ["Fan Community", "/cricket-fans.jpg", "💬 CHAT", "Talk with fans", "Cheer your team with fans in real time."]
+                        ].map(([target, img, tag, title, text]) => (
+                            <button
+                                key={target}
+                                className="home-card"
+                                style={{ backgroundImage: `linear-gradient(180deg, rgba(8,20,35,0.1) 20%, rgba(8,20,35,0.92) 100%), url(${img})` }}
+                                onClick={() => goTo(target)}
+                            >
+                                <span className="home-card-tag">{tag}</span>
+                                <h3>{title}</h3>
+                                <p>{text}</p>
+                            </button>
+                        ))}
                     </section>
                 )}
 
