@@ -90,6 +90,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/auth/**",
                                 "/api/health",
+                                "/error",
                                 "/h2-console/**",
                                 "/ws",
                                 "/ws/**"
