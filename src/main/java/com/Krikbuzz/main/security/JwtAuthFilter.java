@@ -52,7 +52,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 if (SecurityContextHolder.getContext()
                         .getAuthentication() == null) {
 
-                    User user = userRepository.findByEmail(email)
+                    User user = userRepository.findFirstByEmailIgnoreCase(email)
                             .orElse(null);
 
                     if (user != null) {
@@ -63,7 +63,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                                         null,
                                         List.of(
                                                 new SimpleGrantedAuthority(
-                                                        "ROLE_" + user.getRole()
+                                                        "ROLE_" + String.valueOf(user.getRole()).trim().toUpperCase()
                                                 )
                                         )
                                 );

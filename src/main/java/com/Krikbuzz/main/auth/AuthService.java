@@ -32,7 +32,7 @@ public class AuthService {
 
         String email = request.email().trim().toLowerCase();
 
-        if (userRepository.existsByEmail(email)) {
+        if (userRepository.existsByEmailIgnoreCase(email)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Email already registered"
@@ -64,15 +64,13 @@ public class AuthService {
 
         String email = request.email().trim().toLowerCase();
 
-        User user = userRepository.findByEmail(email)
+        User user = userRepository.findFirstByEmailIgnoreCase(email)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED,
                         "Invalid email or password"
                 ));
 
-        if (!passwordEncoder.matches(
-                request.password(),
-                user.getPassword())) {
+        if (!passwordMatches(user, request.password())) {
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED,
                     "Invalid email or password"
@@ -90,5 +88,54 @@ public class AuthService {
                         user.getRole()
                 )
         );
+    }
+
+    /**
+     * Verifies a password for both current and older accounts.
+     * Older accounts may have been saved before BCrypt hashing was added
+     * (plain text) or with a trailing space in the password field. When an
+     * older account logs in successfully, its password is upgraded to BCrypt
+     * so the account and its data are kept.
+     */
+    private boolean passwordMatches(User user, String rawPassword) {
+
+        String stored = user.getPassword();
+
+        if (stored == null || rawPassword == null) {
+            return false;
+        }
+
+        boolean looksHashed = stored.startsWith("$2a$")
+                || stored.startsWith("$2b$")
+                || stored.startsWith("$2y$")
+                || stored.startsWith("{bcrypt}");
+
+        if (looksHashed) {
+            String hash = stored.startsWith("{bcrypt}")
+                    ? stored.substring("{bcrypt}".length())
+                    : stored;
+            try {
+                if (passwordEncoder.matches(rawPassword, hash)) {
+                    return true;
+                }
+                String trimmed = rawPassword.trim();
+                if (!trimmed.equals(rawPassword)
+                        && passwordEncoder.matches(trimmed, hash)) {
+                    return true;
+                }
+            } catch (IllegalArgumentException ignored) {
+                // fall through to legacy check
+            }
+            return false;
+        }
+
+        // Legacy plain-text password: compare, then upgrade to BCrypt.
+        if (stored.equals(rawPassword) || stored.equals(rawPassword.trim())) {
+            user.setPassword(passwordEncoder.encode(rawPassword.trim()));
+            userRepository.save(user);
+            return true;
+        }
+
+        return false;
     }
 }

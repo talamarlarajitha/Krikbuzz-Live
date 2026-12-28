@@ -43,9 +43,8 @@ public class GeminiModerationService {
         }
 
         if (apiKey == null || apiKey.isBlank()) {
-            throw new ResponseStatusException(
-                    HttpStatus.SERVICE_UNAVAILABLE,
-                    "AI moderation is not configured");
+            // No Gemini key: use the basic local filter so chat keeps working.
+            return LocalModeration.isAllowed(message);
         }
 
         String sanitizedMessage = message
@@ -133,9 +132,9 @@ public class GeminiModerationService {
         } catch (RestClientException | java.io.IOException |
                  IllegalStateException exception) {
 
-            throw new ResponseStatusException(
-                    HttpStatus.SERVICE_UNAVAILABLE,
-                    "AI moderation is temporarily unavailable");
+            // Gemini unreachable or bad response: fall back to the local filter
+            // instead of blocking every chat message.
+            return LocalModeration.isAllowed(message);
         }
     }
 }
