@@ -76,7 +76,9 @@ public class MatchSimulatorService {
         return id == 0 ? null : id;
     }
 
-    @Scheduled(fixedDelay = 3000)
+    // One ball every 70 seconds by default, so a full T20 match lasts about 5 hours
+    // (like real cricket). Change with env var BALL_INTERVAL_MS (e.g. 3000 for a fast demo).
+    @Scheduled(fixedDelayString = "${ball-interval-ms:${BALL_INTERVAL_MS:70000}}")
     @Transactional
     public void simulateNextBall() {
 
